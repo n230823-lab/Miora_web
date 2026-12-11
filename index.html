@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MIORA — create a gift that feels like you. Discover thoughtful gifts and build your own hamper.">
+  <title>MIORA | Gifts Made Personal</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="MIORA home"><span class="brand-mark">M</span> MIORA<span class="brand-dot">.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">Our Story</a>
+        <a href="#products">Gifts</a>
+        <a href="#build">Build a Hamper</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark theme">☾</button>
+        <a class="cart-pill" href="#build">Bag <span id="cartCount">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="greeting">A LITTLE JOY, BEAUTIFULLY WRAPPED</p>
+          <h1>Make it personal.<br><span>Make it MIORA.</span></h1>
+          <p class="hero-text">From tiny keepsakes to the perfect gift hamper, bring all your favourite things together in one thoughtful box.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#products">Explore gifts <span>↗</span></a>
+            <a class="text-link" href="#build">Create your hamper <span>→</span></a>
+          </div>
+          <div class="hero-note"><span class="note-star">✳</span><span>Picked by you. Packed with love.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=1000&q=85" alt="Beautifully wrapped gift boxes with ribbons">
+          </div>
+          <div class="floating-tag tag-one">A gift, your way ✨</div>
+          <div class="floating-tag tag-two">Made for moments</div>
+          <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-items">
+        <span>✦ Curated with care</span><span>✦ Personalised details</span><span>✦ Hampers made your way</span><span>✦ Little moments, big joy</span>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">THE MIORA STORY</p>
+          <h2>Every gift should<br>feel <em>like it was made for them.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p>MIORA is your all-in-one gifting corner. Explore toys, vintage-inspired letters, customised keepsakes, mugs, printed tees, dresses, jewellery and accessories. Choose one special item or bring your favourites together in a hamper.</p>
+          <h3>Why choose MIORA?</h3>
+          <ul class="check-list">
+            <li>Mix and match gifts from different categories.</li>
+            <li>Add names, messages and personal touches.</li>
+            <li>Choose the hamper style and wrapping details.</li>
+            <li>Find thoughtful gifts for birthdays and celebrations.</li>
+          </ul>
+          <h3>How it works</h3>
+          <ol class="steps-list"><li>Explore and choose your gifts.</li><li>Customise your message and packaging.</li><li>Send your enquiry — we prepare your hamper.</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE GIFT EDIT</p><h2>Find your <em>something special.</em></h2></div>
+          <p>Little surprises, keepsakes and thoughtful favourites for every kind of person.</p>
+        </div>
+        <div class="filter-row" id="filterButtons" aria-label="Filter gifts">
+          <button class="filter-btn active" data-filter="All">All gifts</button>
+          <button class="filter-btn" data-filter="Keepsakes">Keepsakes</button>
+          <button class="filter-btn" data-filter="Wearables">Wearables</button>
+          <button class="filter-btn" data-filter="Accessories">Accessories</button>
+          <button class="filter-btn" data-filter="Fun">Fun finds</button>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <p class="cart-message" id="cartMessage" aria-live="polite">Choose the pieces you love and add them to your hamper.</p>
+      </div>
+    </section>
+
+    <section class="section hamper-section" id="build">
+      <div class="container hamper-grid">
+        <div class="hamper-visual">
+          <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1000&q=85" alt="Gift hamper arranged with ribbons and thoughtful presents">
+          <div class="visual-caption"><span>YOUR BOX, YOUR RULES</span><strong>One box.<br>So many smiles.</strong></div>
+        </div>
+        <div class="hamper-form-wrap">
+          <p class="eyebrow">BUILD A LITTLE HAPPINESS</p>
+          <h2>Your hamper,<br><em>your way.</em></h2>
+          <p class="muted">Choose how you want your gifts to be presented. Add your preferences below and send us your hamper enquiry.</p>
+          <form id="hamperForm" class="hamper-form">
+            <label for="occasion">What's the occasion?</label>
+            <select id="occasion" name="occasion" required>
+              <option value="">Choose an occasion</option><option>Birthday</option><option>Anniversary</option><option>Thank you</option><option>Just because</option><option>Festival</option><option>Other</option>
+            </select>
+            <label for="wrapStyle">How should we pack it?</label>
+            <select id="wrapStyle" name="wrapStyle" required>
+              <option value="">Choose a packaging style</option><option>Elegant pastel box</option><option>Classic ribbon hamper</option><option>Vintage letter theme</option><option>Bright celebration theme</option><option>Surprise me!</option>
+            </select>
+            <label for="giftNote">Personal message / special instructions</label>
+            <textarea id="giftNote" name="giftNote" rows="3" placeholder="Tell us names, colours, message cards or other details..."></textarea>
+            <div class="selected-summary" id="selectedSummary">Your selected gifts will appear here.</div>
+            <button class="btn btn-primary" type="submit">Create my hamper enquiry <span>↗</span></button>
+            <p class="form-hint">Demo only: this form displays your enquiry summary. It does not take payment or place a real order.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-heading centered">
+          <div><p class="eyebrow">SIMPLE & THOUGHTFUL</p><h2>A little extra <em>magic.</em></h2></div>
+          <p>Sample packaging options for your project demo. Final pricing can be confirmed with the store.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>MIORA hamper packaging guide</caption>
+            <thead><tr><th scope="col">Packaging</th><th scope="col">Best for</th><th scope="col">Sample price</th></tr></thead>
+            <tbody>
+              <tr><td>Mini Gift Wrap</td><td>One or two small gifts</td><td>₹49</td></tr>
+              <tr><td>Classic Hamper Box</td><td>3–5 selected gifts</td><td>₹149</td></tr>
+              <tr><td>Celebration Hamper</td><td>Birthday / special occasions</td><td>₹249</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section find-section" id="find">
+      <div class="container find-grid">
+        <div><p class="eyebrow">A NOTE FROM US</p><h2>Good things are<br><em>worth sharing.</em></h2><p class="muted">MIORA is a student landing-page concept. Replace this sample map with your real shop location if your brand opens a physical store.</p><a class="text-link" href="#contact">Talk to MIORA →</a></div>
+        <div class="map-frame"><iframe title="Sample map view of Hyderabad" src="https://www.openstreetmap.org/export/embed.html?bbox=78.40%2C17.35%2C78.55%2C17.48&layer=mapnik" loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">LET'S MAKE SOMEONE SMILE</p><h2>Have a gift<br>in <em>mind?</em></h2><p class="muted">Tell us what you're looking for, and let's make it special.</p>
+          <div class="contact-details"><p><strong>Email</strong><br><a href="mailto:hello@miora.example">hello@miora.example</a></p><p><strong>Follow along</strong><br><a href="https://www.instagram.com/" class="external-link" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.linkedin.com/" class="external-link" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/" class="external-link" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Enter your name"><small class="error" id="nameError"></small></div>
+          <div class="form-field"><label for="email">Email address</label><input type="email" id="email" name="email" placeholder="you@example.com"><small class="error" id="emailError"></small></div>
+          <div class="form-field"><label for="message">Your message</label><textarea id="message" name="message" rows="4" placeholder="Tell us about your gifting idea..."></textarea><small class="error" id="messageError"></small></div>
+          <button class="btn btn-primary" type="submit">Send enquiry <span>↗</span></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark">M</span> MIORA<span class="brand-dot">.</span></a><p>Thoughtful gifts. Personal moments. Beautifully yours.</p><a href="#top" class="back-link">Back to top ↑</a></div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> MIORA. All rights reserved.</span><span>Made with a little extra love.</span></div>
+  </footer>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
