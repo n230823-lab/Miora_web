@@ -1,255 +1,145 @@
-// WELCOME MESSAGE
-window.addEventListener("load", function () {
-    alert("Welcome to MIORA! Make every moment special.");
-});
-
-// CURRENT YEAR
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-// PRODUCT DETAILS
 const products = [
-    {
-        name: "Personalised Mug",
-        category: "personalised",
-        price: 299,
-        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Printed T-Shirt",
-        category: "fashion",
-        price: 599,
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Gift Jewellery",
-        category: "accessories",
-        price: 799,
-        image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Vintage Letters",
-        category: "special",
-        price: 199,
-        image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Cute Teddy Bear",
-        category: "special",
-        price: 499,
-        image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Fashion Handbag",
-        category: "fashion",
-        price: 899,
-        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Personalised Photo Frame",
-        category: "personalised",
-        price: 399,
-        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        name: "Stylish Accessories",
-        category: "accessories",
-        price: 349,
-        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80"
-    }
+  {name:"Vintage Love Letter",category:"Keepsakes",price:199,description:"A handwritten-style letter for a timeless surprise.",image:"https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80"},
+  {name:"Personalised Mug",category:"Keepsakes",price:249,description:"Add a name, photo or little message to make it yours.",image:"https://images.unsplash.com/photo-1514228742587-6b1558f8219e?auto=format&fit=crop&w=700&q=80"},
+  {name:"Printed T-Shirt",category:"Wearables",price:499,description:"A fun printed tee made for their everyday style.",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+  {name:"Everyday Jewellery",category:"Accessories",price:299,description:"A delicate little accessory for a thoughtful gift.",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"},
+  {name:"Cute Mini Toy",category:"Fun",price:179,description:"A cheerful companion for a little moment of joy.",image:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80"},
+  {name:"Personalised Photo Frame",category:"Keepsakes",price:349,description:"Keep a favourite memory close with a custom frame.",image:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"},
+  {name:"Style Accessories Set",category:"Accessories",price:399,description:"Small finishing touches selected to match their vibe.",image:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=80"},
+  {name:"Soft Pastel Dress",category:"Wearables",price:799,description:"A pretty wardrobe pick for a special celebration.",image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"}
 ];
 
-
-// DISPLAY PRODUCTS
+let cart = [];
 const productGrid = document.getElementById("productGrid");
+const cartCount = document.getElementById("cartCount");
+const cartMessage = document.getElementById("cartMessage");
+const selectedSummary = document.getElementById("selectedSummary");
 
-function displayProducts(productList) {
-    productGrid.innerHTML = "";
-
-    productList.forEach(function (product) {
-        const card = document.createElement("div");
-        card.className = "product-card";
-
-        card.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
-
-            <div class="product-info">
-                <h3>${product.name}</h3>
-                <p>Make your gift extra special.</p>
-
-                <div class="product-bottom">
-                    <span class="product-price">₹${product.price}</span>
-
-                    <button class="add-btn">Add +</button>
-                </div>
-            </div>
-        `;
-
-        card.querySelector(".add-btn").addEventListener("click", function () {
-            addToCart(product.name);
-        });
-
-        productGrid.appendChild(card);
-    });
+function renderProducts(category = "All") {
+  productGrid.innerHTML = "";
+  const visibleProducts = category === "All" ? products : products.filter(product => product.category === category);
+  visibleProducts.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"></div>
+      <div class="product-info">
+        <span class="product-category">${product.category}</span>
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="product-bottom"><span class="price">₹${product.price}</span>
+        <button class="add-btn" type="button" data-product="${product.name}">Add to hamper +</button></div>
+      </div>`;
+    productGrid.appendChild(card);
+  });
 }
 
-displayProducts(products);
-
-
-// ADD TO CART
-let cartCount = 0;
-
-function addToCart(productName) {
-    cartCount++;
-
-    document.getElementById("cartCount").textContent = cartCount;
-
-    alert(productName + " added to your hamper!");
+function updateCart() {
+  cartCount.textContent = cart.length;
+  selectedSummary.textContent = cart.length
+    ? `Selected gifts: ${cart.map(item => item.name).join(", ")} | Items: ${cart.length} | Gift total: ₹${cart.reduce((sum, item) => sum + item.price, 0)}`
+    : "Your selected gifts will appear here.";
 }
 
-
-// FILTER PRODUCTS
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-
-        filterButtons.forEach(function (btn) {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        const category = button.getAttribute("data-filter");
-
-        if (category === "all") {
-            displayProducts(products);
-        } else {
-            const filteredProducts = products.filter(function (product) {
-                return product.category === category;
-            });
-
-            displayProducts(filteredProducts);
-        }
-    });
+productGrid.addEventListener("click", event => {
+  const button = event.target.closest(".add-btn");
+  if (!button) return;
+  const product = products.find(item => item.name === button.dataset.product);
+  if (!product) return;
+  cart.push(product);
+  updateCart();
+  cartMessage.textContent = `${product.name} added to your hamper! You have ${cart.length} gift(s) selected.`;
 });
 
-
-// CUSTOM HAMPER FORM
-document.getElementById("hamperForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const occasion = document.getElementById("occasion").value;
-    const wrapping = document.getElementById("wrapping").value;
-    const message = document.getElementById("giftMessage").value.trim();
-
-    if (occasion === "" || wrapping === "") {
-        alert("Please select an occasion and wrapping style.");
-        return;
-    }
-
-    alert(
-        "Your hamper preferences are ready!\n" +
-        "Occasion: " + occasion + "\n" +
-        "Wrapping: " + wrapping + "\n" +
-        "Message: " + (message || "No message added") +
-        "\n\nThis is a demo. No actual order has been placed."
-    );
-
-    this.reset();
+document.getElementById("filterButtons").addEventListener("click", event => {
+  const button = event.target.closest(".filter-btn");
+  if (!button) return;
+  document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts(button.dataset.filter);
 });
 
+const hour = new Date().getHours();
+const greeting = hour < 12 ? "GOOD MORNING — A LITTLE JOY, BEAUTIFULLY WRAPPED" :
+  hour < 17 ? "GOOD AFTERNOON — FIND A GIFT THAT FEELS JUST RIGHT" :
+  "GOOD EVENING — MAKE SOMEONE'S DAY WITH MIORA";
+document.getElementById("greeting").textContent = greeting;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-// CONTACT FORM VALIDATION
-document.getElementById("contactForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (name.length < 3) {
-        alert("Name must contain at least 3 characters.");
-        return;
-    }
-
-    if (!emailPattern.test(email)) {
-        alert("Please enter a valid email address.");
-        return;
-    }
-
-    if (message.length < 10) {
-        alert("Message must contain at least 10 characters.");
-        return;
-    }
-
-    alert("Thank you, " + name + "! Your message has been received.");
-
-    this.reset();
+document.getElementById("themeToggle").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  document.getElementById("themeToggle").textContent = document.body.classList.contains("dark") ? "☀" : "☾";
 });
 
-
-// DARK AND LIGHT THEME
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark");
-
-    if (document.body.classList.contains("dark")) {
-        themeToggle.textContent = "☀️";
-    } else {
-        themeToggle.textContent = "🌙";
-    }
-});
-
-
-// MOBILE MENU
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("show");
-});
-
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
-document.querySelectorAll(".nav-links a").forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
-    });
-});
-
-
-// BACK TO TOP BUTTON
 const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+  backToTop.classList.toggle("visible", window.scrollY > 300);
+});
+backToTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
 
-window.addEventListener("scroll", function () {
-    if (window.scrollY > 300) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
-    }
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+});
+navLinks.addEventListener("click", event => {
+  if (event.target.tagName === "A") {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
 });
 
-backToTop.addEventListener("click", function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+document.querySelectorAll(".external-link").forEach(link => {
+  link.addEventListener("click", event => {
+    const confirmed = confirm(`Open ${link.textContent.trim()}?`);
+    if (!confirmed) event.preventDefault();
+  });
 });
 
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let valid = true;
 
-// EXTERNAL LINK CONFIRMATION
-document.querySelectorAll('a[href^="https://"]').forEach(function (link) {
-    link.addEventListener("click", function (event) {
-        const confirmVisit = confirm(
-            "You are leaving the MIORA website. Do you want to continue?"
-        );
+  document.getElementById("nameError").textContent = "";
+  document.getElementById("emailError").textContent = "";
+  document.getElementById("messageError").textContent = "";
+  document.getElementById("formStatus").textContent = "";
 
-        if (!confirmVisit) {
-            event.preventDefault();
-        }
-    });
+  if (name.length < 3) {
+    document.getElementById("nameError").textContent = "Please enter at least 3 characters.";
+    valid = false;
+  }
+  if (!emailPattern.test(email)) {
+    document.getElementById("emailError").textContent = "Please enter a valid email address.";
+    valid = false;
+  }
+  if (message.length < 10) {
+    document.getElementById("messageError").textContent = "Message must be at least 10 characters.";
+    valid = false;
+  }
+  if (valid) {
+    document.getElementById("formStatus").textContent = "Thank you! Your demo enquiry is ready. No real order has been placed.";
+    event.target.reset();
+  }
 });
+
+document.getElementById("hamperForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const occasion = document.getElementById("occasion").value;
+  const wrap = document.getElementById("wrapStyle").value;
+  const note = document.getElementById("giftNote").value.trim();
+  if (!occasion || !wrap) {
+    alert("Please choose an occasion and a packaging style.");
+    return;
+  }
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  alert(`Your MIORA hamper enquiry\\nOccasion: ${occasion}\\nPackaging: ${wrap}\\nGifts: ${cart.length}\\nGift total: ₹${total}\\nMessage: ${note || "No extra instructions"}\\n\\nThis is a demo only — no order or payment was made.`);
+});
+
+renderProducts();
+updateCart();
