@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIORA | All-in-One Gifting</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">MIORA<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#hamper">Custom Hamper</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="cart">🛍️ <span id="cartCount">0</span></span>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+                <button class="menu-btn" id="menuBtn">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">MAKE EVERY MOMENT SPECIAL</p>
+
+            <h1>Gifts That Speak<br>
+                <span>From The Heart.</span>
+            </h1>
+
+            <p>
+                Discover beautiful gifts, customise your favourites
+                and create memorable hampers for every occasion.
+            </p>
+
+            <a href="#collections" class="primary-btn">Explore Collections</a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85"
+                alt="Beautiful gift boxes">
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about section" id="about">
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85"
+                alt="Gift box with ribbon">
+        </div>
+
+        <div class="about-content">
+            <p class="tagline">OUR STORY</p>
+            <h2>One Place. Endless <span>Gift Ideas.</span></h2>
+
+            <p>
+                MIORA is your all-in-one gifting destination.
+                From personalised mugs and printed T-shirts to
+                jewellery, accessories, toys and vintage letters,
+                find everything you need in one place.
+            </p>
+
+            <p>
+                Choose your favourite products, customise them,
+                combine them into a beautiful hamper and make
+                every celebration unforgettable.
+            </p>
+
+            <a href="#collections" class="secondary-btn">Discover More</a>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS SECTION -->
+    <section class="collections section" id="collections">
+        <div class="section-heading">
+            <p class="tagline">FIND SOMETHING SPECIAL</p>
+            <h2>Our <span>Collections</span></h2>
+            <p>Choose from our specially selected gifting collections.</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="personalised">Personalised</button>
+            <button class="filter-btn" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+            <button class="filter-btn" data-filter="special">Special Gifts</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Products are added using JavaScript -->
+        </div>
+    </section>
+
+    <!-- CUSTOM HAMPER SECTION -->
+    <section class="hamper section" id="hamper">
+        <div class="hamper-content">
+            <p class="tagline">YOUR GIFT. YOUR STYLE.</p>
+            <h2>Create Your Own <span>Gift Hamper</span></h2>
+
+            <p>
+                Select your favourite gifts, choose a wrapping style
+                and create a hamper that is truly yours.
+            </p>
+
+            <ul>
+                <li>✓ Choose multiple products</li>
+                <li>✓ Select your favourite packing style</li>
+                <li>✓ Add a personal message</li>
+                <li>✓ Choose an occasion</li>
+            </ul>
+        </div>
+
+        <div class="hamper-form">
+            <h3>Customise Your Hamper</h3>
+
+            <form id="hamperForm">
+                <label for="occasion">Select Occasion</label>
+                <select id="occasion" required>
+                    <option value="">Choose an occasion</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Wedding</option>
+                    <option>Festival</option>
+                    <option>Friendship</option>
+                    <option>Just Because</option>
+                </select>
+
+                <label for="wrapping">Choose Wrapping</label>
+                <select id="wrapping" required>
+                    <option value="">Choose wrapping style</option>
+                    <option>Classic Gift Box</option>
+                    <option>Premium Basket</option>
+                    <option>Floral Wrapping</option>
+                    <option>Minimal Packaging</option>
+                </select>
+
+                <label for="giftMessage">Personal Message</label>
+                <textarea id="giftMessage"
+                    placeholder="Write your special message..."
+                    rows="4"></textarea>
+
+                <button type="submit" class="primary-btn">
+                    Create My Hamper
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing section" id="pricing">
+        <div class="section-heading">
+            <p class="tagline">GIFTING MADE SIMPLE</p>
+            <h2>Our <span>Hamper Packages</span></h2>
+            <p>Choose a package that suits your celebration.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Mini Hamper</h3>
+                <h2>₹499</h2>
+                <p>Perfect for small surprises.</p>
+                <ul>
+                    <li>2 selected products</li>
+                    <li>Basic gift wrapping</li>
+                    <li>Personal message</li>
+                </ul>
+                <a href="#hamper" class="secondary-btn">Choose Plan</a>
+            </div>
+
+            <div class="price-card featured">
+                <p class="popular">POPULAR</p>
+                <h3>Classic Hamper</h3>
+                <h2>₹999</h2>
+                <p>Make your moments memorable.</p>
+                <ul>
+                    <li>4 selected products</li>
+                    <li>Premium gift wrapping</li>
+                    <li>Personal message</li>
+                </ul>
+                <a href="#hamper" class="primary-btn">Choose Plan</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Premium Hamper</h3>
+                <h2>₹1499</h2>
+                <p>For your most special people.</p>
+                <ul>
+                    <li>6 selected products</li>
+                    <li>Luxury gift packaging</li>
+                    <li>Personal message</li>
+                </ul>
+                <a href="#hamper" class="secondary-btn">Choose Plan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="location section">
+        <div class="section-heading">
+            <p class="tagline">FIND US</p>
+            <h2>Our <span>Location</span></h2>
+            <p>Visit us or connect with us online.</p>
+        </div>
+
+        <div class="map-container">
+            <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=78.45%2C17.35%2C78.55%2C17.45&layer=mapnik"
+                title="Map location"
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact section" id="contact">
+        <div class="section-heading">
+            <p class="tagline">WE WOULD LOVE TO HEAR FROM YOU</p>
+            <h2>Get In <span>Touch</span></h2>
+            <p>Have a question or a special gifting idea? Contact us.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <textarea id="message"
+                placeholder="Your Message"
+                rows="5"
+                required></textarea>
+
+            <button type="submit" class="primary-btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h2>MIORA<span>.</span></h2>
+            <p>Making every moment more meaningful.</p>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#collections">Collections</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <p class="copyright">
+                © <span id="year"></span> MIORA. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" title="Back to top">↑</button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
